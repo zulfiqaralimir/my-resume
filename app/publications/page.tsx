@@ -147,6 +147,7 @@ export default function PublicationsPage() {
               <IconChip icon={BookOpen} motionType="float" />
               <div>
                 <p className="font-heading text-xs uppercase tracking-widest text-navy-400">Peer-Reviewed Journal Article</p>
+                <Image src="/logos/fjes.png" width={951} height={262} alt="Forman Journal of Economic Studies" className="mt-3 h-14 w-auto rounded-md bg-navy-700 px-3 py-2" />
                 <p className="mt-2 font-display text-xl font-bold text-navy-700">
                   Deep reinforcement learning versus simple benchmarks for portfolio allocation: Evidence from a KSE-30 basket
                 </p>
