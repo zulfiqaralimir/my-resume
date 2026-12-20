@@ -144,6 +144,25 @@ export default function PublicationsPage() {
         <motion.div className="grid gap-5" variants={container} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-40px" }}>
           <Card>
             <div className="flex items-start gap-4">
+              <IconChip icon={BookOpen} motionType="float" />
+              <div>
+                <p className="font-heading text-xs uppercase tracking-widest text-navy-400">Peer-Reviewed Journal Article</p>
+                <p className="mt-2 font-display text-xl font-bold text-navy-700">
+                  Deep reinforcement learning versus simple benchmarks for portfolio allocation: Evidence from a KSE-30 basket
+                </p>
+                <p className="mt-1 text-sm text-gray-600">
+                  <strong>Mir, Z. A.</strong>, Naqvi, H. A., &amp; Iqbal, S. (2026). <em>Forman Journal of Economic Studies, 22</em>(2), 113&ndash;137.
+                </p>
+                <p className="mt-2 text-sm text-gray-500">HEC approved, open access, double-blind peer review. Published 18 December 2026.</p>
+                <div className="mt-4">
+                  <LinkPill href="https://doi.org/10.32368/FJES.20262212" label="https://doi.org/10.32368/FJES.20262212" />
+                </div>
+              </div>
+            </div>
+          </Card>
+
+          <Card>
+            <div className="flex items-start gap-4">
               <IconChip icon={Newspaper} motionType="wiggle" />
               <div>
                 <p className="font-heading text-xs uppercase tracking-widest text-navy-400">Publications &amp; Media</p>

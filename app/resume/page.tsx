@@ -651,7 +651,10 @@ async function downloadPDF() {
     if (remainder) writeWrapped(remainder, M, CW, 4);
     y += 1.5;
   };
-  style(9, true, G800); doc.text("Working Papers (SSRN)", M, y); y += 4;
+  style(9, true, G800); doc.text("Peer-Reviewed Journal Articles", M, y); y += 4;
+  boldLeadEntry("Mir, Z. A.", ", Naqvi, H. A., & Iqbal, S. (2026). Deep reinforcement learning versus simple benchmarks for portfolio allocation: Evidence from a KSE-30 basket. Forman Journal of Economic Studies, 22(2), 113-137. https://doi.org/10.32368/FJES.20262212");
+  y += 1.5;
+  br(8); style(9, true, G800); doc.text("Working Papers (SSRN)", M, y); y += 4;
   boldLeadEntry("Mir, Z. A.", ", Naqvi, H. A., & Abbas, A. (2026). Hormuz energy shock and Pakistan: A CGE analysis. SSRN Working Paper. https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7653420");
   y += 1.5;
   br(8); style(9, true, G800); doc.text("Conference Papers", M, y); y += 4;
@@ -871,7 +874,17 @@ async function downloadDocx() {
     ]),
 
     heading("RESEARCH & PUBLICATIONS"),
-    new Paragraph({ children: [new TextRun({ text: "Working Papers (SSRN)", bold: true, size: 20 })], spacing: { before: 80 } }),
+    new Paragraph({ children: [new TextRun({ text: "Peer-Reviewed Journal Articles", bold: true, size: 20 })], spacing: { before: 80 } }),
+    new Paragraph({
+      children: [
+        new TextRun({ text: "Mir, Z. A.", bold: true, size: 18 }),
+        new TextRun({ text: ", Naqvi, H. A., & Iqbal, S. (2026). Deep reinforcement learning versus simple benchmarks for portfolio allocation: Evidence from a KSE-30 basket. ", size: 18 }),
+        new TextRun({ text: "Forman Journal of Economic Studies, 22", italics: true, size: 18 }),
+        new TextRun({ text: "(2), 113–137. https://doi.org/10.32368/FJES.20262212", size: 18 }),
+      ],
+      spacing: { before: 60 },
+    }),
+    new Paragraph({ children: [new TextRun({ text: "Working Papers (SSRN)", bold: true, size: 20 })], spacing: { before: 100 } }),
     new Paragraph({
       children: [
         new TextRun({ text: "Mir, Z. A.", bold: true, size: 18 }),
@@ -1210,6 +1223,13 @@ export default function ResumePage() {
         {/* ── RESEARCH & PUBLICATIONS ── */}
         <section id="research" className="mb-6 scroll-mt-20">
           <h2 className="text-lg font-bold text-navy-700 uppercase tracking-wider mb-3 border-b border-gray-200 pb-1">Research &amp; Publications</h2>
+          <p className="text-sm font-semibold text-gray-700 mb-1">Peer-Reviewed Journal Articles</p>
+          <p className="text-sm text-gray-800 mb-3">
+            <strong>Mir, Z. A.</strong>, Naqvi, H. A., &amp; Iqbal, S. (2026). Deep reinforcement learning versus simple benchmarks for portfolio allocation: Evidence from a KSE-30 basket. <em>Forman Journal of Economic Studies, 22</em>(2), 113&ndash;137.{" "}
+            <a href="https://doi.org/10.32368/FJES.20262212" className="text-navy-700 underline break-all">
+              https://doi.org/10.32368/FJES.20262212
+            </a>
+          </p>
           <p className="text-sm font-semibold text-gray-700 mb-1">Working Papers (SSRN)</p>
           <p className="text-sm text-gray-800 mb-3">
             <strong>Mir, Z. A.</strong>, Naqvi, H. A., &amp; Abbas, A. (2026). Hormuz energy shock and Pakistan: A CGE analysis. <em>SSRN Working Paper</em>.{" "}
