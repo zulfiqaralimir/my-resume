@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import UsMap from "./UsMap";
 import UsFlag from "../components/UsFlag";
 import VoyageTabs from "./VoyageTabs";
 
@@ -56,10 +56,10 @@ export default function UsaVoyagePage() {
           </div>
         </div>
         <div className="relative">
-          <Image src="/usa-map.svg" alt="Map of the United States" width={975} height={610} priority unoptimized className="h-auto w-full" />
-          <span aria-hidden="true" className="absolute -bottom-4 right-0 text-6xl sm:text-7xl">🗽</span>
+          <UsMap />
         </div>
       </div>
+      <span aria-hidden="true" className="pointer-events-none absolute bottom-0 right-2 block translate-y-[12%] text-7xl leading-none sm:right-6 sm:text-9xl">🗽</span>
     </section>
     <div id="plan" className="mx-auto max-w-4xl scroll-mt-24 px-4 pb-16 pt-4 text-center">
       <VoyageTabs />
