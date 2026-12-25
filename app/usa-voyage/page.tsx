@@ -41,12 +41,12 @@ const columns = [
 export default function UsaVoyagePage() {
   return (
     <>
-    <section className="relative -mx-6 -mt-6 overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white">
-      <div aria-hidden="true" className="h-2 bg-[repeating-linear-gradient(90deg,#b22234_0_48px,#fff_48px_96px)]" />
-      <div className="mx-auto grid max-w-[100rem] items-center gap-x-6 gap-y-10 px-6 pt-14 lg:grid-cols-2 lg:pt-20 xl:grid-cols-[minmax(400px,1fr)_190px_2fr]">
-        <div className="text-center lg:pb-20 lg:text-left">
+    <section className="relative -mx-6 -mt-6 overflow-hidden lg:flex lg:h-[calc(100svh-62px)] lg:min-h-[30rem] lg:flex-col bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white">
+      <div aria-hidden="true" className="h-2 shrink-0 bg-[repeating-linear-gradient(90deg,#b22234_0_48px,#fff_48px_96px)]" />
+      <div className="mx-auto grid max-w-[100rem] items-center gap-x-6 gap-y-10 px-6 pt-14 lg:min-h-0 lg:w-full lg:flex-1 lg:grid-cols-[minmax(340px,1fr)_130px_1.6fr] lg:grid-rows-[minmax(0,1fr)] lg:pt-5 xl:grid-cols-[minmax(400px,1fr)_190px_2fr]">
+        <div className="text-center lg:text-left">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#f2d27a]">★ Destination America ★</p>
-          <h1 className="mt-4 font-display text-5xl font-bold text-white sm:text-6xl">
+          <h1 className="mt-4 font-display text-5xl font-bold text-white sm:text-6xl lg:text-5xl xl:text-6xl">
             USA Voyage
             <UsFlag />
           </h1>
@@ -56,10 +56,10 @@ export default function UsaVoyagePage() {
             <a href={materialLink} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-white/40 px-5 py-2.5 text-sm font-semibold transition hover:border-[#f2d27a] hover:text-[#f2d27a]">Material Preparation Link</a>
           </div>
         </div>
-        <div className="lg:pb-20 xl:order-3">
+        <div className="lg:order-3 lg:h-full lg:min-h-0 lg:pb-5">
           <UsMap />
         </div>
-        <Image src="/statue-of-liberty.webp" alt="Statue of Liberty" width={298} height={855} priority className="pointer-events-none h-96 w-auto justify-self-center self-end lg:col-span-2 xl:order-2 xl:col-span-1 xl:h-[34rem]" />
+        <Image src="/statue-of-liberty.webp" alt="Statue of Liberty" width={298} height={855} priority className="pointer-events-none h-96 w-auto justify-self-center self-end object-contain object-bottom lg:order-2 lg:h-[min(34rem,100%)] lg:max-w-full" />
       </div>
     </section>
     <div id="plan" className="mx-auto max-w-4xl scroll-mt-24 px-4 pb-16 pt-4 text-center">

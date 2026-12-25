@@ -9,11 +9,11 @@ export default function UsMap() {
   const active = hovered ?? selected;
 
   return (
-    <div>
+    <div className="lg:flex lg:h-full lg:flex-col lg:justify-center">
       <p aria-live="polite" className="mb-3 text-center font-display text-2xl font-bold text-[#f2d27a]">
         {active || "Explore the states"}
       </p>
-      <svg viewBox="0 0 975 610" className="h-auto w-full" role="group" aria-label="Map of the United States">
+      <svg viewBox="0 0 975 610" className="h-auto w-full lg:min-h-0 lg:shrink" role="group" aria-label="Map of the United States">
         {states.map((s) => (
           <path
             key={s.name}
@@ -34,7 +34,7 @@ export default function UsMap() {
         aria-label="Choose a state"
         value={selected}
         onChange={(e) => setSelected(e.target.value)}
-        className="mt-4 block rounded-lg border border-white/40 bg-navy-800 px-3 py-2 text-sm text-white"
+        className="mt-4 block shrink-0 self-center rounded-lg border border-white/40 bg-navy-800 px-3 py-2 text-sm text-white"
       >
         <option value="">Select a state…</option>
         {states.map((s) => (
