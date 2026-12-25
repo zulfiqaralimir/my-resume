@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const tabs = ["Professional PhD", "Teaching", "Others"];
+const tabs = ["Professional PhD", "Teaching", "Others", "To-Do"];
 
 export default function VoyageTabs() {
   const [active, setActive] = useState(0);
