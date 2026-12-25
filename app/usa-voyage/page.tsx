@@ -43,7 +43,7 @@ export default function UsaVoyagePage() {
     <>
     <section className="relative -mx-6 -mt-6 overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white">
       <div aria-hidden="true" className="h-2 bg-[repeating-linear-gradient(90deg,#b22234_0_48px,#fff_48px_96px)]" />
-      <div className="mx-auto grid max-w-7xl items-center gap-x-8 gap-y-10 px-6 pt-14 lg:grid-cols-2 lg:pt-20 xl:grid-cols-[1fr_220px_1.2fr]">
+      <div className="mx-auto grid max-w-[100rem] items-center gap-x-6 gap-y-10 px-6 pt-14 lg:grid-cols-2 lg:pt-20 xl:grid-cols-[minmax(400px,1fr)_190px_2fr]">
         <div className="text-center lg:pb-20 lg:text-left">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#f2d27a]">★ Destination America ★</p>
           <h1 className="mt-4 font-display text-5xl font-bold text-white sm:text-6xl">
