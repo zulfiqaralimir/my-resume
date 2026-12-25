@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Liberty from "./Liberty";
 import UsMap from "./UsMap";
 import UsFlag from "../components/UsFlag";
 import VoyageTabs from "./VoyageTabs";
@@ -42,8 +43,8 @@ export default function UsaVoyagePage() {
     <>
     <section className="relative -mx-6 -mt-6 overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white">
       <div aria-hidden="true" className="h-2 bg-[repeating-linear-gradient(90deg,#b22234_0_48px,#fff_48px_96px)]" />
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-14 lg:grid-cols-2 lg:py-20">
-        <div className="text-center lg:text-left">
+      <div className="mx-auto grid max-w-7xl items-center gap-x-8 gap-y-10 px-6 pt-14 lg:grid-cols-2 lg:pt-20 xl:grid-cols-[1fr_220px_1.2fr]">
+        <div className="text-center lg:pb-20 lg:text-left">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#f2d27a]">★ Destination America ★</p>
           <h1 className="mt-4 font-display text-5xl font-bold text-white sm:text-6xl">
             USA Voyage
@@ -55,11 +56,11 @@ export default function UsaVoyagePage() {
             <a href={materialLink} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-white/40 px-5 py-2.5 text-sm font-semibold transition hover:border-[#f2d27a] hover:text-[#f2d27a]">Material Preparation Link</a>
           </div>
         </div>
-        <div className="relative">
+        <div className="lg:pb-20 xl:order-3">
           <UsMap />
         </div>
+        <Liberty className="pointer-events-none h-96 w-auto justify-self-center self-end lg:col-span-2 xl:order-2 xl:col-span-1 xl:h-[34rem]" />
       </div>
-      <span aria-hidden="true" className="pointer-events-none absolute bottom-0 right-2 block translate-y-[12%] text-7xl leading-none sm:right-6 sm:text-9xl">🗽</span>
     </section>
     <div id="plan" className="mx-auto max-w-4xl scroll-mt-24 px-4 pb-16 pt-4 text-center">
       <VoyageTabs />
