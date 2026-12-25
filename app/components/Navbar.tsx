@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { downloadableDocuments } from "../documents/documentsConfig";
+import UsFlag from "./UsFlag";
 
 const links = [
   { href: "/", label: "Home" },
@@ -17,6 +18,7 @@ const links = [
   { href: "/honors", label: "Honors" },
   { href: "/publications", label: "Publications" },
   { href: "/documents", label: "Documents" },
+  { href: "/usa-voyage", label: "USA Voyage", flag: true },
 ];
 
 const cvOptions = [
@@ -50,14 +52,14 @@ export default function Navbar() {
 
   return (
     <nav className="sticky top-3 z-50 px-3 sm:px-4" aria-label="Main">
-      <div className="max-w-6xl mx-auto px-4 py-2 flex justify-between items-center rounded-2xl border border-white/15 bg-navy-800/90 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,19,44,0.45)] ring-1 ring-[#d4a73a]/30">
+      <div className="max-w-7xl mx-auto px-4 py-2 flex justify-between items-center rounded-2xl border border-white/15 bg-navy-800/90 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,19,44,0.45)] ring-1 ring-[#d4a73a]/30">
         <Link href="/" className="flex items-center gap-3">
           <Image src="/logo-128.png" alt="ZAM logo" width={44} height={44} className="rounded-full" />
-          <h1 className="font-display font-bold text-xl text-[#f2d27a]">Zulfiqar Ali Mir</h1>
+          <h1 className="font-display font-bold text-xl whitespace-nowrap text-[#f2d27a]">Zulfiqar Ali Mir</h1>
         </Link>
 
         {/* Desktop */}
-        <div className="hidden lg:flex items-center gap-5">
+        <div className="hidden xl:flex items-center gap-3">
           <ul className="flex items-center gap-0.5 text-sm font-medium text-white">
             {links.map((l) => (
               <li key={l.href} className="relative">
@@ -71,9 +73,10 @@ export default function Navbar() {
                 <Link
                   href={l.href}
                   aria-current={isActive(l.href) ? "page" : undefined}
-                  className={"relative block rounded-full px-3 py-1.5 transition-colors hover:text-[#f2d27a] " + (isActive(l.href) ? "text-[#f2d27a]" : "")}
+                  className={"relative block rounded-full px-2.5 py-1.5 transition-colors whitespace-nowrap hover:text-[#f2d27a] " + (l.flag ? "font-bold " : "") + (isActive(l.href) ? "text-[#f2d27a]" : "")}
                 >
                   {l.label}
+                  {l.flag && <UsFlag />}
                 </Link>
               </li>
             ))}
@@ -83,7 +86,7 @@ export default function Navbar() {
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setCvOpen(!cvOpen)}
-              className="flex items-center gap-1.5 bg-[#d4a73a] hover:bg-[#f2d27a] text-navy-900 text-sm font-semibold px-4 py-1.5 rounded-lg transition"
+              className="flex items-center gap-1.5 whitespace-nowrap bg-[#d4a73a] hover:bg-[#f2d27a] text-navy-900 text-sm font-semibold px-4 py-1.5 rounded-lg transition"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -131,7 +134,7 @@ export default function Navbar() {
 
         {/* Mobile toggle */}
         <button
-          className="lg:hidden text-[#f2d27a] focus:outline-none"
+          className="xl:hidden text-[#f2d27a] focus:outline-none"
           onClick={() => setOpen(!open)}
           aria-label="Open menu" aria-expanded={open}
         >
@@ -149,7 +152,7 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="lg:hidden fixed inset-0 z-[60] overflow-y-auto bg-navy-900/95 backdrop-blur-xl px-6 pt-6 pb-10"
+            className="xl:hidden fixed inset-0 z-[60] overflow-y-auto bg-navy-900/95 backdrop-blur-xl px-6 pt-6 pb-10"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -177,6 +180,7 @@ export default function Navbar() {
                     className={"block font-display text-3xl py-1.5 transition-colors " + (isActive(l.href) ? "text-[#f2d27a]" : "text-white hover:text-[#f2d27a]")}
                   >
                     {l.label}
+                    {l.flag && <UsFlag />}
                   </Link>
                 </motion.li>
               ))}
