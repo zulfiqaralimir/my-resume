@@ -54,6 +54,15 @@ export default function Assistant3D() {
     setTimeout(() => { running.current = false; syncAction(); }, 2800);
   }
 
+  // The USA Voyage hero fills the window and the character would cover the map, so wait until it is scrolled past.
+  const [overHero, setOverHero] = useState(false);
+  useEffect(() => {
+    const check = () => setOverHero(pathname === "/usa-voyage" && window.scrollY < window.innerHeight / 2);
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, [pathname]);
+
   const list = tips[pathname] ?? ["Need anything? Use the menu above."];
 
   useEffect(() => {
@@ -95,7 +104,7 @@ export default function Assistant3D() {
   }
 
   return (
-    <div className="fixed bottom-3 right-3 z-40 flex items-end gap-1 print:hidden">
+    <div className={"fixed bottom-3 right-3 z-40 flex items-end gap-1 print:hidden" + (overHero ? " invisible" : "")}>
       <AnimatePresence mode="wait">
         <motion.div
           key={pathname + (moodTips[mood] ?? "") + (i % list.length)}
