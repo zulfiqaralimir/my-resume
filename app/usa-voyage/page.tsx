@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import Liberty from "./Liberty";
 import UsMap from "./UsMap";
 import UsFlag from "../components/UsFlag";
 import VoyageTabs from "./VoyageTabs";
@@ -59,7 +59,7 @@ export default function UsaVoyagePage() {
         <div className="lg:pb-20 xl:order-3">
           <UsMap />
         </div>
-        <Liberty className="pointer-events-none h-96 w-auto justify-self-center self-end lg:col-span-2 xl:order-2 xl:col-span-1 xl:h-[34rem]" />
+        <Image src="/statue-of-liberty.webp" alt="Statue of Liberty" width={298} height={855} priority className="pointer-events-none h-96 w-auto justify-self-center self-end lg:col-span-2 xl:order-2 xl:col-span-1 xl:h-[34rem]" />
       </div>
     </section>
     <div id="plan" className="mx-auto max-w-4xl scroll-mt-24 px-4 pb-16 pt-4 text-center">

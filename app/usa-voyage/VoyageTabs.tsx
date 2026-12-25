@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import TodoLists from "./TodoLists";
 
-const tabs = ["Professional PhD", "Teaching", "Others", "To-Do"];
+const categories = ["Professional PhD", "Teaching", "Others"];
+const tabs = [...categories, "To-Do"];
 
 export default function VoyageTabs() {
   const [active, setActive] = useState(0);
@@ -26,7 +28,11 @@ export default function VoyageTabs() {
       </div>
       <div role="tabpanel" id="voyage-panel" aria-labelledby={`voyage-tab-${active}`} className="mt-6 min-h-32 rounded-2xl border border-gray-200 p-6">
         <h2 className="text-lg font-bold text-navy-700">{tabs[active]}</h2>
-        <p className="mt-2 text-gray-600">Details coming soon.</p>
+        {tabs[active] === "To-Do" ? (
+          <TodoLists categories={categories} />
+        ) : (
+          <p className="mt-2 text-gray-600">Details coming soon.</p>
+        )}
       </div>
     </div>
   );
