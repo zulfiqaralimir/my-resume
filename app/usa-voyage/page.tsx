@@ -43,7 +43,7 @@ export default function UsaVoyagePage() {
     <>
     <section className="relative -mx-6 -mt-6 overflow-hidden lg:flex lg:h-[calc(100svh-62px)] lg:min-h-[30rem] lg:flex-col bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white">
       <div aria-hidden="true" className="h-2 shrink-0 bg-[repeating-linear-gradient(90deg,#b22234_0_48px,#fff_48px_96px)]" />
-      <div className="mx-auto grid max-w-[100rem] items-center gap-x-6 gap-y-10 px-6 pt-14 lg:min-h-0 lg:w-full lg:flex-1 lg:grid-cols-[minmax(340px,1fr)_130px_1.6fr] lg:grid-rows-[minmax(0,1fr)] lg:pt-5 xl:grid-cols-[minmax(400px,1fr)_190px_2fr]">
+      <div className="mx-auto grid max-w-[100rem] items-center gap-x-6 gap-y-10 px-6 pt-14 lg:pr-[7.5rem] lg:min-h-0 lg:w-full lg:flex-1 lg:grid-cols-[minmax(340px,1fr)_130px_1.6fr] lg:grid-rows-[minmax(0,1fr)] lg:pt-5 xl:grid-cols-[minmax(400px,1fr)_190px_2fr]">
         <div className="text-center lg:text-left">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#f2d27a]">★ Destination America ★</p>
           <h1 className="mt-4 font-display text-5xl font-bold text-white sm:text-6xl lg:text-5xl xl:text-6xl">

@@ -54,7 +54,7 @@ export default function Assistant3D() {
     setTimeout(() => { running.current = false; syncAction(); }, 2800);
   }
 
-  // The USA Voyage hero fills the window and the character would cover the map, so wait until it is scrolled past.
+  // The USA Voyage hero fills the window, so keep the character small and quiet there to leave the map clear.
   const [overHero, setOverHero] = useState(false);
   useEffect(() => {
     const check = () => setOverHero(pathname === "/usa-voyage" && window.scrollY < window.innerHeight / 2);
@@ -104,8 +104,8 @@ export default function Assistant3D() {
   }
 
   return (
-    <div className={"fixed bottom-3 right-3 z-40 flex items-end gap-1 print:hidden" + (overHero ? " invisible" : "")}>
-      <AnimatePresence mode="wait">
+    <div className={"fixed bottom-3 right-3 z-40 flex items-end gap-1 print:hidden"}>
+      {!overHero && <AnimatePresence mode="wait">
         <motion.div
           key={pathname + (moodTips[mood] ?? "") + (i % list.length)}
           initial={{ opacity: 0, scale: 0.8, y: 10 }}
@@ -124,10 +124,10 @@ export default function Assistant3D() {
           </button>
           <span className="absolute -right-1.5 bottom-4 h-3 w-3 rotate-45 border-r border-t border-navy-200 bg-white" />
         </motion.div>
-      </AnimatePresence>
+      </AnimatePresence>}
 
       <div
-        className="relative hidden h-[260px] w-[170px] cursor-pointer md:block"
+        className={"relative hidden cursor-pointer md:block " + (overHero ? "h-[170px] w-[105px]" : "h-[260px] w-[170px]")}
         onMouseEnter={() => { hover.current = true; syncAction(); }}
         onMouseLeave={() => { hover.current = false; syncAction(); }}
         onClick={onRun}
