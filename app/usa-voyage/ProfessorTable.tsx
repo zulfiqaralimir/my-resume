@@ -10,6 +10,7 @@ const fields = [
   { key: "personal", label: "Personal website" },
   { key: "research", label: "Research website" },
   { key: "linkedin", label: "LinkedIn" },
+  { key: "scholar", label: "Google Scholar" },
   { key: "area", label: "Research Area" },
 ] as const;
 
@@ -17,7 +18,7 @@ type Key = (typeof fields)[number]["key"];
 type Professor = Record<Key, string> & { id: number };
 
 const STORAGE_KEY = "usa-voyage-professors";
-const empty: Record<Key, string> = { name: "", email: "", university: "", department: "", personal: "", research: "", linkedin: "", area: "" };
+const empty: Record<Key, string> = { name: "", email: "", university: "", department: "", personal: "", research: "", linkedin: "", scholar: "", area: "" };
 // Shown to every visitor. Rows added through the form stay in that browser.
 const listed: Professor[] = [
   {
@@ -26,9 +27,10 @@ const listed: Professor[] = [
     email: "saunders@stanford.edu",
     university: "Stanford University",
     department: "Management Science and Engineering (Professor, Research, Emeritus)",
-    personal: "https://web.stanford.edu/~saunders/",
+    personal: "https://saunders.people.stanford.edu/",
     research: "https://stanford.edu/group/SOL",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/michael-saunders-8738185/",
+    scholar: "https://scholar.google.com/citations?user=oPDVmsgAAAAJ&hl=en",
     area: "Large-scale constrained optimization and systems of equations",
   },
 ];
@@ -96,7 +98,7 @@ export default function ProfessorTable() {
               <th scope="col" rowSpan={2} className={th}>Email</th>
               <th scope="col" rowSpan={2} className={th}>University</th>
               <th scope="col" rowSpan={2} className={th}>Department</th>
-              <th scope="colgroup" colSpan={3} className={th + " text-center"}>Websites</th>
+              <th scope="colgroup" colSpan={4} className={th + " text-center"}>Websites</th>
               <th scope="col" rowSpan={2} className={th}>Research Area</th>
               <th scope="col" rowSpan={2} className={th}><span className="sr-only">Actions</span></th>
             </tr>
@@ -104,6 +106,7 @@ export default function ProfessorTable() {
               <th scope="col" className={th}>Personal</th>
               <th scope="col" className={th}>Research</th>
               <th scope="col" className={th}>LinkedIn</th>
+              <th scope="col" className={th}>Scholar</th>
             </tr>
           </thead>
           <tbody className="block text-gray-800 lg:table-row-group">
@@ -118,6 +121,7 @@ export default function ProfessorTable() {
                 <td data-label="Personal" className={td}><SiteLink url={r.personal} label={`Personal website of ${r.name}`} /></td>
                 <td data-label="Research" className={td}><SiteLink url={r.research} label={`Research website of ${r.name}`} /></td>
                 <td data-label="LinkedIn" className={td}><SiteLink url={r.linkedin} label={`LinkedIn of ${r.name}`} /></td>
+                <td data-label="Scholar" className={td}><SiteLink url={r.scholar ?? ""} label={`Google Scholar of ${r.name}`} /></td>
                 <td data-label="Area" className={td}>{r.area}</td>
                 <td data-label="" className={td}>
                   {r.id > 0 && (
