@@ -33,8 +33,9 @@ const listed: Professor[] = [
   },
 ];
 
-const th = "border border-gray-200 px-3 py-2 font-semibold";
-const td = "border border-gray-200 px-3 py-2 align-top break-words";
+const th = "border border-gray-200 px-2 py-2 font-semibold";
+// Below lg each row stacks as a card, with data-label naming each value.
+const td = "flex gap-3 px-3 py-1 break-words before:w-24 before:shrink-0 before:font-semibold before:text-navy-700 before:content-[attr(data-label)] lg:table-cell lg:border lg:border-gray-200 lg:px-2 lg:py-2 lg:align-top lg:before:content-none";
 
 // Always http(s), so a typed "javascript:" address cannot run.
 const href = (url: string) => (/^https?:\/\//i.test(url) ? url : `https://${url}`);
@@ -87,9 +88,9 @@ export default function ProfessorTable() {
 
   return (
     <div className="mt-4">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[58rem] border-collapse text-left text-sm">
-          <thead className="bg-navy-50 text-navy-700">
+      <div>
+        <table className="block w-full border-collapse text-left text-sm lg:table">
+          <thead className="hidden bg-navy-50 text-navy-700 lg:table-header-group">
             <tr>
               <th scope="col" rowSpan={2} className={th}>Professor Name</th>
               <th scope="col" rowSpan={2} className={th}>Email</th>
@@ -105,20 +106,20 @@ export default function ProfessorTable() {
               <th scope="col" className={th}>LinkedIn</th>
             </tr>
           </thead>
-          <tbody className="text-gray-800">
+          <tbody className="block text-gray-800 lg:table-row-group">
             {[...listed, ...rows].map((r) => (
-              <tr key={r.id}>
-                <th scope="row" className={td + " font-semibold"}>{r.name}</th>
-                <td className={td}>
-                  {r.email ? <a href={`mailto:${r.email}`} className="text-navy-700 underline">{r.email}</a> : <span className="text-gray-400">—</span>}
+              <tr key={r.id} className="mb-3 block rounded-lg border border-gray-200 py-2 lg:table-row">
+                <th scope="row" data-label="Name" className={td + " font-semibold"}>{r.name}</th>
+                <td data-label="Email" className={td}>
+                  {r.email ? <a href={`mailto:${r.email}`} className="min-w-0 break-all text-navy-700 underline lg:break-normal">{r.email}</a> : <span className="text-gray-400">—</span>}
                 </td>
-                <td className={td}>{r.university}</td>
-                <td className={td}>{r.department}</td>
-                <td className={td}><SiteLink url={r.personal} label={`Personal website of ${r.name}`} /></td>
-                <td className={td}><SiteLink url={r.research} label={`Research website of ${r.name}`} /></td>
-                <td className={td}><SiteLink url={r.linkedin} label={`LinkedIn of ${r.name}`} /></td>
-                <td className={td}>{r.area}</td>
-                <td className={td + " whitespace-nowrap"}>
+                <td data-label="University" className={td}>{r.university}</td>
+                <td data-label="Department" className={td}>{r.department}</td>
+                <td data-label="Personal" className={td}><SiteLink url={r.personal} label={`Personal website of ${r.name}`} /></td>
+                <td data-label="Research" className={td}><SiteLink url={r.research} label={`Research website of ${r.name}`} /></td>
+                <td data-label="LinkedIn" className={td}><SiteLink url={r.linkedin} label={`LinkedIn of ${r.name}`} /></td>
+                <td data-label="Area" className={td}>{r.area}</td>
+                <td data-label="" className={td}>
                   {r.id > 0 && (
                     <>
                       <button type="button" aria-label={`Edit ${r.name}`} onClick={() => { setEditing(r.id); setDraft(r); }} className="text-gray-500 hover:text-navy-700">Edit</button>

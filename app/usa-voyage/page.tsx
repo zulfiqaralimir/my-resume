@@ -62,7 +62,7 @@ export default function UsaVoyagePage() {
         <Image src="/statue-of-liberty.webp" alt="Statue of Liberty" width={298} height={855} priority className="pointer-events-none h-96 w-auto justify-self-center self-end object-contain object-bottom lg:order-2 lg:h-[min(34rem,100%)] lg:max-w-full" />
       </div>
     </section>
-    <div id="plan" className="mx-auto max-w-4xl scroll-mt-24 px-4 pb-16 pt-4 text-center">
+    <div id="plan" className="scroll-mt-24 px-4 lg:px-6 pb-16 pt-4 text-center">
       <VoyageTabs />
     </div>
       <footer className="-mx-6 -mb-6 border-t-2 border-[#d4a73a] bg-navy-800 text-navy-100">
