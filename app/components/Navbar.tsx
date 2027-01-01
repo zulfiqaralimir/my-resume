@@ -18,6 +18,7 @@ const links = [
   { href: "/honors", label: "Honors" },
   { href: "/publications", label: "Publications" },
   { href: "/documents", label: "Documents" },
+  { href: "/blog/quant", label: "Blog" },
   { href: "/usa-voyage", label: "USA Voyage", flag: true },
 ];
 
