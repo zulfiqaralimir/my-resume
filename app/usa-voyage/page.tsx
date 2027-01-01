@@ -78,6 +78,14 @@ export default function UsaVoyagePage() {
             >
               Material Preparation Link
             </a>
+            <a
+              href="https://claude.ai/chat/54a7d5d3-7788-3a63-be53-64929550c3d9"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-0 mt-3 inline-block rounded-lg bg-[#d4a73a] px-5 py-2.5 text-sm font-semibold text-navy-900 transition hover:bg-[#f2d27a] sm:ml-3 sm:mt-5"
+            >
+              PhD Preparation Link 01
+            </a>
           </div>
           {columns.map((c) => (
             <nav key={c.title} aria-label={c.title}>

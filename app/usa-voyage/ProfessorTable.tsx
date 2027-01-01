@@ -90,9 +90,6 @@ export default function ProfessorTable() {
 
   return (
     <div className="mt-4">
-      <a href="https://claude.ai/chat/54a7d5d3-7788-3a63-be53-64929550c3d9" target="_blank" rel="noopener noreferrer" className="mb-4 inline-block rounded-lg bg-[#d4a73a] px-5 py-2.5 text-sm font-semibold text-navy-900 transition hover:bg-[#f2d27a]">
-        PhD Preparation Link 01
-      </a>
       <div>
         <table className="block w-full border-collapse text-left text-sm lg:table">
           <thead className="hidden bg-navy-50 text-navy-700 lg:table-header-group">
