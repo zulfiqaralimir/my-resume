@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ProfessorTable from "./ProfessorTable";
 import TodoLists from "./TodoLists";
 
 const categories = ["Professional PhD", "Teaching", "Others"];
@@ -30,6 +31,8 @@ export default function VoyageTabs() {
         <h2 className="text-lg font-bold text-navy-700">{tabs[active]}</h2>
         {tabs[active] === "To-Do" ? (
           <TodoLists categories={categories} />
+        ) : tabs[active] === "Professional PhD" ? (
+          <ProfessorTable />
         ) : (
           <p className="mt-2 text-gray-600">Details coming soon.</p>
         )}
